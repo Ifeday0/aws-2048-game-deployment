@@ -69,7 +69,7 @@ The application is deployed on Amazon EKS, with the AWS Load Balancer Controller
 Before reproducing this deployment, ensure you have:
 
 - An AWS account with appropriate permissions.
-- An active Amazon EKS cluster.
+- An active Amazon EKS cluster. You can create one using the "installing-eks" file in the project repository.
 - AWS CLI configured with the intended AWS identity.
 - `kubectl` installed and configured for the cluster.
 - `eksctl` installed.
