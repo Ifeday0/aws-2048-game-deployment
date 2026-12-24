@@ -195,11 +195,15 @@ The controller must be running and able to assume its IAM role before it can suc
 ### 5. Deploy the 2048 application
 
 Create a Fargate profile:
+
+```bash
 eksctl create fargateprofile \
     --cluster demo-cluster \
     --region us-east-1 \
     --name alb-sample-app \
     --namespace game-2048
+```
+
 The Fargate profile tells Amazon EKS which Kubernetes Pods should run on AWS Fargate instead of EC2 worker nodes.  It tells EKS to schedule eligible Pods in the game-2048 namespace onto Fargate.  
 
 Apply the Kubernetes manifests for the application. The filenames below are examples; use the actual manifests stored in this repository.
