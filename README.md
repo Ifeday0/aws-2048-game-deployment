@@ -105,6 +105,7 @@ kubectl get pods -A
 ### 2. Prepare the IAM permissions policy
 
 Configure OIDC-Connector
+
 We extract the OIDC ID because we need it to configure the trust relationship between our EKS cluster and AWS IAM. This enables the controller to access AWS services without storing AWS access keys inside Kubernetes.
 
 ```bash
