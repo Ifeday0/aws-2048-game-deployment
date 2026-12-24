@@ -80,9 +80,14 @@ Before reproducing this deployment, ensure you have:
 
 ## 🚀 Implementation and Deployment
 
-### 1. Configure access to the EKS cluster
+### 1. Create and Configure access to the EKS cluster
 
 Update the local Kubernetes configuration to connect to the cluster:
+
+```bash
+eksctl create cluster --name demo-cluster --region us-east-1 --fargate
+```
+
 
 ```bash
 aws eks update-kubeconfig \
