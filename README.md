@@ -204,8 +204,7 @@ For a Helm-based installation, ensure that the chart uses the intended service a
 Verify the controller Deployment:
 
 ```bash
-kubectl get deployment aws-load-balancer-controller \
-  -n kube-system
+kubectl get deployment aws-load-balancer-controller -n kube-system
 ```
 
 Check its Pods:
