@@ -216,8 +216,7 @@ kubectl get pods -n kube-system
 Inspect controller logs if it fails to start:
 
 ```bash
-kubectl logs deployment/aws-load-balancer-controller \
-  -n kube-system
+kubectl logs deployment aws-load-balancer-controller -n kube-system
 ```
 
 The controller must be running and able to assume its IAM role before it can successfully manage the required AWS resources.
@@ -255,8 +254,7 @@ If your manifests use a dedicated namespace, use that namespace when checking th
 Inspect the Ingress resource:
 
 ```bash
-kubectl describe ingress <your-ingress-name> \
-  -n <your-namespace>
+kubectl describe ingress <your-ingress-name> -n <your-namespace>
 ```
 
 Check the Ingress address:
@@ -286,8 +284,7 @@ After installing the controller, I checked the Kubernetes Pods and discovered th
 I inspected the controller Deployment configuration using:
 
 ```bash
-kubectl edit deployment aws-load-balancer-controller \
-  -n kube-system
+kubectl edit deployment aws-load-balancer-controller -n kube-system
 ```
 
 The investigation revealed that the Deployment referenced a Kubernetes service account that had not been created successfully.
@@ -318,20 +315,16 @@ These commands are useful when investigating a similar issue:
 kubectl get serviceaccount -n kube-system
 
 # Inspect its IAM role annotation
-kubectl describe serviceaccount \
-  aws-load-balancer-controller-1 \
-  -n kube-system
+kubectl describe serviceaccount aws-load-balancer-controller-1 -n kube-system
 
 # Check controller Deployment readiness
-kubectl get deployment aws-load-balancer-controller \
-  -n kube-system
+kubectl get deployment aws-load-balancer-controller -n kube-system
 
 # Check controller Pods
 kubectl get pods -n kube-system
 
 # Inspect controller logs
-kubectl logs deployment/aws-load-balancer-controller \
-  -n kube-system
+kubectl logs deployment aws-load-balancer-controller -n kube-system
 
 # Check application Ingress
 kubectl get ingress -A
