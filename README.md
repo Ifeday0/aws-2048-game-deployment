@@ -82,7 +82,7 @@ Before reproducing this deployment, ensure you have:
 
 ### 1. Create and Configure access to the EKS cluster
 
-Update the local Kubernetes configuration to connect to the cluster:
+Create and update the local Kubernetes configuration to connect to the cluster:
 
 ```bash
 eksctl create cluster --name demo-cluster --region us-east-1 --fargate
