@@ -293,7 +293,7 @@ The investigation revealed that the Deployment referenced a Kubernetes service a
 
 I checked the AWS CloudFormation console and discovered that the CloudFormation stack associated with the initial `eksctl create iamserviceaccount` operation had failed.
 
-The initial command had not produced the expected service account. The stack failure appeared to be related to conflicting resources from earlier attempts, although the original CloudFormation failure reason was not retained.
+The initial command had not produced the expected service account. The stack failure appeared to be related to conflicting resources from earlier attempts.
 
 ### Resolution
 
